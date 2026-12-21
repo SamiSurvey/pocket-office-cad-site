@@ -49,8 +49,14 @@ h2 .orange{color:#f59e0b}
 .faq p{color:#c7d7ea;margin-top:8px}
 .final{text-align:center;margin-top:34px}
 footer{text-align:center;color:#7d94ad;font-size:14px;margin-top:36px}
+.langbar{display:flex;gap:8px;justify-content:center;margin:14px 0 0}
+.langbar button{border:2px solid #2b4a6e;background:#0d1d33;color:#fff;border-radius:999px;padding:8px 26px;font:inherit;font-weight:800;cursor:pointer}
+.langbar button.on{background:#f59e0b;color:#1a1205;border-color:#f59e0b}
 .sticky{position:fixed;bottom:12px;inset-inline:12px;text-align:center;background:#f59e0b;color:#1a1205;font-weight:800;border-radius:999px;padding:14px;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:10}
-@media(min-width:700px){.sticky{inset-inline:auto;left:50%;transform:translateX(-50%);padding-inline:44px}}
+@media(min-width:700px){.langbar{display:flex;gap:8px;justify-content:center;margin:14px 0 0}
+.langbar button{border:2px solid #2b4a6e;background:#0d1d33;color:#fff;border-radius:999px;padding:8px 26px;font:inherit;font-weight:800;cursor:pointer}
+.langbar button.on{background:#f59e0b;color:#1a1205;border-color:#f59e0b}
+.sticky{inset-inline:auto;left:50%;transform:translateX(-50%);padding-inline:44px}}
 </style>
 </head>
 <body>
@@ -59,89 +65,107 @@ footer{text-align:center;color:#7d94ad;font-size:14px;margin-top:36px}
     <img class="banner" src="assets/total-station.jpg" alt="توتل ستيشن في الموقع وقت الغروب">
     <h1>POCKET <span class="orange">OFFICE CAD</span></h1>
     <div class="engineer">ENGINEER</div>
-    <p class="tagline">المكتب في جيبك — اللوحة كاملة على موبايلك في الموقع</p>
+    <p class="tagline" data-ar="المكتب في جيبك — اللوحة كاملة على موبايلك في الموقع" data-en="Your office in your pocket — the full drawing on your phone, on site">المكتب في جيبك — اللوحة كاملة على موبايلك في الموقع</p>
     <span class="version">Version 3.6.24</span>
+    <div class="langbar" role="group" aria-label="Language / اللغة">
+      <button type="button" id="langAr" class="on">العربية</button>
+      <button type="button" id="langEn">English</button>
+    </div>
     <nav class="menu">
-      <a class="btn download" href="https://github.com/SamiSurvey/POCKET-OFFICE-CAD/releases/download/v1.0/POCKET-OFFICE-CAD.apk">⬇ حمّل التطبيق</a>
-      <button class="btn explain-btn" id="explainBtn" aria-expanded="false" aria-controls="explain">الشرح <span class="chev">▾</span></button>
+      <a class="btn download" href="https://github.com/SamiSurvey/POCKET-OFFICE-CAD/releases/download/v1.0/POCKET-OFFICE-CAD.apk">⬇ <span data-ar="حمّل التطبيق" data-en="Download the app">حمّل التطبيق</span></a>
+      <button class="btn explain-btn" id="explainBtn" aria-expanded="false" aria-controls="explain"><span data-ar="الشرح" data-en="How it works">الشرح</span> <span class="chev">▾</span></button>
     </nav>
   </header>
 
   <main id="explain" hidden>
-    <h2>أوامر <span class="orange">مش هتلاقيها في أي برنامج تاني</span></h2>
-    <p class="sub">كل أمر من دول معمول مخصوص لشغل المساحة في الموقع، وجواه الفيديو بتاعه من البرنامج نفسه.</p>
+    <h2><span data-ar="أوامر" data-en="Commands">أوامر</span> <span class="orange" data-ar="مش هتلاقيها في أي برنامج تاني" data-en="you won't find in any other app">مش هتلاقيها في أي برنامج تاني</span></h2>
+    <p class="sub" data-ar="كل أمر من دول معمول مخصوص لشغل المساحة في الموقع، وجواه الفيديو بتاعه خطوة بخطوة." data-en="Each command is made for surveying work on site, with its own step-by-step video inside.">كل أمر من دول معمول مخصوص لشغل المساحة في الموقع، وجواه الفيديو بتاعه خطوة بخطوة.</p>
     <section class="grid">
       <article class="card">
-        <h3>Offset بيطلّع نقط مع بعض</h3>
+        <h3 data-ar="Offset بيطلّع نقط مع بعض" data-en="Offset points for columns">Offset بيطلّع نقط مع بعض</h3>
         <img class="board" src="assets/board-offset-columns.jpg" alt="لوحة حقيقية: Offset بيطلّع نقط مع بعض">
-        <p>أوفست أعمدة: اختار الأعمدة في اللوحة، والبرنامج يطلّع نقط الأوفست حول كل عمود مرة واحدة، بأرقام جاهزة للتوقيع على التوتل من غير ما تعمل كل عمود لوحده.</p>
+        <p data-ar="أوفست أعمدة: اختار الأعمدة في اللوحة، والبرنامج يطلّع نقط الأوفست حول كل عمود مرة واحدة، بأرقام جاهزة للتوقيع على التوتل من غير ما تعمل كل عمود لوحده." data-en="Column offset: select the columns and the app creates the offset points around every column at once, numbered and ready to stake out — no need to do each column alone.">أوفست أعمدة: اختار الأعمدة في اللوحة، والبرنامج يطلّع نقط الأوفست حول كل عمود مرة واحدة، بأرقام جاهزة للتوقيع على التوتل من غير ما تعمل كل عمود لوحده.</p>
         <video src="assets/cmd-offset-points.mp4" controls muted loop playsinline preload="metadata"></video>
       </article>
       <article class="card">
-        <h3>Offset لوحده بضغطة</h3>
+        <h3 data-ar="Offset لوحده من غير نقط" data-en="Single offset, no points">Offset لوحده من غير نقط</h3>
         <img class="board" src="assets/board-offset.jpg" alt="لوحة حقيقية: Offset لوحده بضغطة">
-        <p>أوفست لعنصر واحد بقيمة بالسم تختارها، واتجاه بره أو جوه بضغطة، وانت واقف في الموقع من غير كمبيوتر.</p>
+        <p data-ar="أوفست لعنصر واحد بقيمة بالسم تختارها بالسلايدر، خط أوفست نضيف من غير أي نقط، وانت واقف في الموقع من غير كمبيوتر." data-en="Offset a single element by a distance in cm using the slider — a clean offset line with no points, right on site with no computer.">أوفست لعنصر واحد بقيمة بالسم تختارها بالسلايدر، خط أوفست نضيف من غير أي نقط، وانت واقف في الموقع من غير كمبيوتر.</p>
         <video src="assets/cmd-offset.mp4" controls muted loop playsinline preload="metadata"></video>
       </article>
       <article class="card">
-        <h3>توجيه اللوحة على الخريطة</h3>
+        <h3 data-ar="توجيه اللوحة على الخريطة" data-en="Align the drawing on the map">توجيه اللوحة على الخريطة</h3>
         <img class="board" src="assets/board-map.jpg" alt="لوحة حقيقية: توجيه اللوحة على الخريطة">
-        <p>حط اللوحة فوق الخريطة ووجّهها على مكانها الحقيقي بالسحب والتدوير، وشوف موقعك عليها وانت في الموقع.</p>
+        <p data-ar="حط اللوحة فوق الخريطة ووجّهها على مكانها الحقيقي بالسحب والتدوير، وشوف موقعك عليها وانت في الموقع." data-en="Place the drawing over the map, rotate and drag it onto its real location, and see your position on it while you are on site.">حط اللوحة فوق الخريطة ووجّهها على مكانها الحقيقي بالسحب والتدوير، وشوف موقعك عليها وانت في الموقع.</p>
         <video src="assets/cmd-map.mp4" controls muted loop playsinline preload="metadata"></video>
       </article>
       <article class="card">
-        <h3>CONNECT زي Civil</h3>
+        <h3 data-ar="CONNECT زي Civil" data-en="CONNECT like Civil">CONNECT زي Civil</h3>
         <img class="board" src="assets/board-connect.jpg" alt="لوحة حقيقية: CONNECT زي Civil">
-        <p>وصّل النقط بمدى زي السيفل: اكتب CONNECT 1-50 أو Z1-Z20 بحرف ورقم، والبرنامج يوصلهم بالترتيب على طول.</p>
+        <p data-ar="وصّل النقط بمدى زي السيفل: اكتب CONNECT 1-50 أو Z1-Z20 بحرف ورقم، والبرنامج يوصلهم واحدة واحدة بالترتيب على طول." data-en="Connect points by range like Civil: type CONNECT 1-50 or Z1-Z20 with letter+number, and the app connects them one by one, in order.">وصّل النقط بمدى زي السيفل: اكتب CONNECT 1-50 أو Z1-Z20 بحرف ورقم، والبرنامج يوصلهم واحدة واحدة بالترتيب على طول.</p>
         <video src="assets/cmd-connect.mp4" controls muted loop playsinline preload="metadata"></video>
       </article>
       <article class="card">
-        <h3>سحابة المنفّذ</h3>
+        <h3 data-ar="سحابة المنفّذ" data-en="Done-points cloud">سحابة المنفّذ</h3>
         <img class="board" src="assets/board-cloud.jpg" alt="لوحة حقيقية: سحابة المنفّذ">
-        <p>علّم النقط اللي اتنفذت من صورة شاشة التوتل أو باللمس، وعدّاد يوريك المنفذ والباقي عشان ما تنساش نقطة.</p>
+        <p data-ar="علّم النقط اللي اتنفذت من صورة شاشة التوتل أو باللمس فتتحول أخضر، وعدّاد يوريك المنفذ والباقي عشان ما تنساش نقطة." data-en="Mark finished points from a total-station screen photo or by touch — they turn green, and a counter shows done and remaining so you never miss a point.">علّم النقط اللي اتنفذت من صورة شاشة التوتل أو باللمس فتتحول أخضر، وعدّاد يوريك المنفذ والباقي عشان ما تنساش نقطة.</p>
         <video src="assets/cmd-cloud.mp4" controls muted loop playsinline preload="metadata"></video>
       </article>
       <article class="card">
-        <h3>مساحة وقياس</h3>
+        <h3 data-ar="مساحة وقياس" data-en="Area and measure">مساحة وقياس</h3>
         <img class="board" src="assets/board-area.jpg" alt="لوحة حقيقية: مساحة وقياس">
-        <p>دوس على الشكل تطلع مساحته، واجمع مساحات كذا شكل، وقيس مسافة بين أي نقطتين وابحث عن أي نقطة برقمها.</p>
+        <p data-ar="دوس على الشكل تطلع مساحته، واجمع مساحات كذا شكل، وقيس مسافة بين أي نقطتين وابحث عن أي نقطة برقمها." data-en="Tap a shape to get its area, add up several shapes, measure any distance, and find any point by its number.">دوس على الشكل تطلع مساحته، واجمع مساحات كذا شكل، وقيس مسافة بين أي نقطتين وابحث عن أي نقطة برقمها.</p>
         <video src="assets/cmd-area.mp4" controls muted loop playsinline preload="metadata"></video>
       </article>
       <article class="card">
-        <h3>تحويل ملفات التوتل ستيشن</h3>
+        <h3 data-ar="حفظ وتصدير ملف SDR للتوتل" data-en="Save and export SDR for the total station">حفظ وتصدير ملف SDR للتوتل</h3>
         <img class="board" src="assets/board-convert.jpg" alt="لوحة حقيقية: تحويل ملفات التوتل ستيشن">
-        <p>حوّل النقط لملفات SDR وTXT وCSV بنفس الصيغة اللي التوتل بيقراها، وحوّل الإحداثيات بين الأنظمة من الموبايل.</p>
+        <p data-ar="احفظ النقط في ملف SDR أو TXT أو CSV بنفس الصيغة اللي التوتل بيقراها، وبعدين شارك الملف بره البرنامج على فلاشة أو على التوتل على طول." data-en="Save points to an SDR, TXT or CSV file in the exact format your total station reads, then share the file outside the app — to USB or straight to the total station.">احفظ النقط في ملف SDR أو TXT أو CSV بنفس الصيغة اللي التوتل بيقراها، وبعدين شارك الملف بره البرنامج على فلاشة أو على التوتل على طول.</p>
         <video src="assets/cmd-convert.mp4" controls muted loop playsinline preload="metadata"></video>
       </article>
       <article class="card">
-        <h3>جرّب البرنامج</h3>
-        <p>حمّل البرنامج وجرّب الأدوات المهمة بنفسك على لوحتك الحقيقية، وبعدها الاستعراض والمقاس واستيراد النقاط يفضلوا مجانًا. للتواصل واتساب تحت.</p>
+        <h3 data-ar="جرّب البرنامج" data-en="Try the app">جرّب البرنامج</h3>
+        <p data-ar="حمّل البرنامج وجرّب الأدوات المهمة بنفسك على لوحتك الحقيقية، وبعدها الاستعراض والمقاس واستيراد النقاط يفضلوا مجانًا. للتواصل واتساب تحت." data-en="Download the app and try the key tools yourself on your real drawing. After that, viewing, measuring and point import stay free. WhatsApp below.">حمّل البرنامج وجرّب الأدوات المهمة بنفسك على لوحتك الحقيقية، وبعدها الاستعراض والمقاس واستيراد النقاط يفضلوا مجانًا. للتواصل واتساب تحت.</p>
       </article>
     </section>
 
     <section class="trial">
-      <p class="big">التجربة</p>
-      <p>جرّب الأدوات المهمة. وبعدها الاستعراض والمقاس واستيراد النقاط يفضلوا مجانًا.</p>
-      <p style="margin-top:14px"><a class="btn download" href="https://github.com/SamiSurvey/POCKET-OFFICE-CAD/releases/download/v1.0/POCKET-OFFICE-CAD.apk">⬇ حمّل دلوقتي — التجربة</a></p>
+      <p class="big" data-ar="التجربة" data-en="Trial">التجربة</p>
+      <p data-ar="جرّب الأدوات المهمة. وبعدها الاستعراض والمقاس واستيراد النقاط يفضلوا مجانًا." data-en="Try the key tools. After that, viewing, measuring and point import stay free.">جرّب الأدوات المهمة. وبعدها الاستعراض والمقاس واستيراد النقاط يفضلوا مجانًا.</p>
+      <p style="margin-top:14px"><a class="btn download" href="https://github.com/SamiSurvey/POCKET-OFFICE-CAD/releases/download/v1.0/POCKET-OFFICE-CAD.apk">⬇ <span data-ar="حمّل دلوقتي — التجربة" data-en="Download now — Trial">حمّل دلوقتي — التجربة</span></a></p>
     </section>
 
     <section class="faq">
-      <h2>أسئلة شائعة</h2>
-      <details><summary>البرنامج بيشتغل على إيه؟</summary><p>على موبايلات أندرويد، وبيفتح اللوحات الكبيرة بكل التيكست والليفلات والألوان.</p></details>
-      <details><summary>التجربة إزاي؟</summary><p>الأدوات المهمة، وبعدها الاستعراض والمقاس واستيراد النقاط مجانًا.</p></details>
-      <details><summary>بيطلع ملفات للتوتل ستيشن؟</summary><p>أيوه، SDR وTXT وCSV جاهزة تنزل على التوتل على طول.</p></details>
+      <h2 data-ar="أسئلة شائعة" data-en="FAQ">أسئلة شائعة</h2>
+      <details><summary data-ar="البرنامج بيشتغل على إيه؟" data-en="What does the app run on?">البرنامج بيشتغل على إيه؟</summary><p data-ar="على موبايلات أندرويد، وبيفتح اللوحات الكبيرة بكل التيكست والليفلات والألوان." data-en="Android phones. It opens large drawings with all text, levels and colors.">على موبايلات أندرويد، وبيفتح اللوحات الكبيرة بكل التيكست والليفلات والألوان.</p></details>
+      <details><summary data-ar="التجربة إزاي؟" data-en="How does the trial work?">التجربة إزاي؟</summary><p data-ar="الأدوات المهمة، وبعدها الاستعراض والمقاس واستيراد النقاط مجانًا." data-en="The key tools to try; after that, viewing, measuring and point import are free.">الأدوات المهمة، وبعدها الاستعراض والمقاس واستيراد النقاط مجانًا.</p></details>
+      <details><summary data-ar="بيطلع ملفات للتوتل ستيشن؟" data-en="Does it export total-station files?">بيطلع ملفات للتوتل ستيشن؟</summary><p data-ar="أيوه، SDR وTXT وCSV جاهزة تنزل على التوتل على طول." data-en="Yes — SDR, TXT and CSV, ready to load onto the total station.">أيوه، SDR وTXT وCSV جاهزة تنزل على التوتل على طول.</p></details>
           </section>
   </main>
 
   <div class="final">
-    <a class="btn download" href="https://github.com/SamiSurvey/POCKET-OFFICE-CAD/releases/download/v1.0/POCKET-OFFICE-CAD.apk">⬇ حمّل التطبيق — Version 3.6.24</a>
+    <a class="btn download" href="https://github.com/SamiSurvey/POCKET-OFFICE-CAD/releases/download/v1.0/POCKET-OFFICE-CAD.apk">⬇ <span data-ar="حمّل التطبيق" data-en="Download the app">حمّل التطبيق</span> — Version 3.6.24</a>
   </div>
-  <p style="text-align:center;margin-top:16px"><a class="btn" style="background:#25d366;color:#06281a" href="https://wa.me/966542279019">واتساب: 00966542279019</a></p>
+  <p style="text-align:center;margin-top:16px"><a class="btn" style="background:#25d366;color:#06281a" href="https://wa.me/966542279019"><span data-ar="واتساب" data-en="WhatsApp">واتساب</span>: 00966542279019</a></p>
   <footer>POCKET OFFICE CAD — Version 3.6.24</footer>
 </div>
-<a class="sticky" href="https://github.com/SamiSurvey/POCKET-OFFICE-CAD/releases/download/v1.0/POCKET-OFFICE-CAD.apk">⬇ حمّل دلوقتي — التجربة</a>
+<a class="sticky" href="https://github.com/SamiSurvey/POCKET-OFFICE-CAD/releases/download/v1.0/POCKET-OFFICE-CAD.apk">⬇ <span data-ar="حمّل دلوقتي — التجربة" data-en="Download now — Trial">حمّل دلوقتي — التجربة</span></a>
 <script>
 (function(){
+
+  function setLang(lang){
+    document.documentElement.lang=lang;
+    document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+    document.title=(lang==='ar')?'POCKET OFFICE CAD — المكتب في جيبك':'POCKET OFFICE CAD — Your office in your pocket';
+    document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});
+    document.getElementById('langAr').classList.toggle('on',lang==='ar');
+    document.getElementById('langEn').classList.toggle('on',lang==='en');
+    try{localStorage.setItem('poc-lang',lang);}catch(e){}
+  }
+  document.getElementById('langAr').addEventListener('click',function(){setLang('ar');});
+  document.getElementById('langEn').addEventListener('click',function(){setLang('en');});
+  var saved=null; try{saved=localStorage.getItem('poc-lang');}catch(e){}
+  if(saved==='en'||(!saved&&navigator.language&&navigator.language.indexOf('ar')!==0)) setLang('en');
   var btn=document.getElementById('explainBtn'),box=document.getElementById('explain');
   btn.addEventListener('click',function(){
     var open=box.hasAttribute('hidden');
